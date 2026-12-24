@@ -1,214 +1,115 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Bate Sol</title>
-<meta name="claude:search" content="Protótipo de app para celular que diz se uma janela pega sol da manhã ou da tarde. A pessoa escolhe a cidade, aponta a bússola ou gira o disco, informa prédios na frente e compara imóveis salvos. Um disco amarelo anima o sol cruzando o prédio, com a sombra e a janela acendendo.">
+<meta name="description" content="Descubra se a janela pega sol da manhã ou da tarde.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1a2b);--ink:light-dark(#241f3a,#f4f1ff);--mu:light-dark(#645e7c,#b8b1d0);--ln:light-dark(#ddd9e8,#3b3653);--f:#ffcb2e;--fi:#241f3a;--ac:light-dark(#c93a12,#ff8a5c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;padding-bottom:84px}
-.w{max-width:560px;margin:auto;padding:0 16px}h1,h2,p{margin:0}h2{font-size:21px;line-height:1.2;margin:32px 0 10px}
-button,select,input{font:inherit;color:inherit}button{min-height:46px;border:0;border-radius:10px;padding:0 16px;font-weight:500;cursor:pointer;background:var(--ink);color:var(--bg)}
-button.s{background:none;color:inherit;border:1.5px solid currentColor}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.m{color:var(--mu);font-size:14px}.r{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--y:#ffcb2e;--k:#241f3a;--o:#ee5a24;--c:#fff8dc}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--y);color:var(--k);font:17px/1.4 Rubik,system-ui,sans-serif;overflow:hidden}
+h1,p{margin:0}h1{font-size:25px;line-height:1.15}.m{font-size:14px;color:#4b4000}
+button,input{font:inherit;color:inherit}button{min-height:50px;border:0;border-radius:12px;padding:0 16px;font-weight:500;cursor:pointer;background:var(--k);color:#fff}
+button.s{background:none;color:var(--k);border:2px solid var(--k)}:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+#top,#sh{padding:12px 16px;flex:none;width:100%;max-width:620px;margin:0 auto}#sh{display:grid;gap:10px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+#st{flex:1;position:relative;min-height:170px;background:#cfc9b2}#gm{position:absolute;inset:0}#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#ov .d{pointer-events:auto;touch-action:none;cursor:grab}
+#ov text{font:700 17px Rubik,sans-serif;fill:#fff;stroke:var(--k);stroke-width:4px;paint-order:stroke;text-anchor:middle}
+.f{display:flex;gap:8px;align-items:center}.f input{flex:1;height:50px;border:0;border-radius:12px;background:var(--c);padding:0 14px;font-size:16px}
+#rl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;max-height:38vh;overflow:auto}#rl button{width:100%;text-align:left;background:var(--c);color:var(--k);padding:9px 14px;line-height:1.25;font-weight:400}#rl b{display:block;font-weight:500}
+#me{position:absolute;right:12px;top:12px;background:#fff;color:var(--k);box-shadow:0 2px 8px #0005;padding:0 14px;min-height:46px;font-size:15px}
+#ms{position:absolute;inset:0;background:var(--y);display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;overflow:auto;text-align:center}#ms svg{width:min(100%,300px);max-height:44vh;background:var(--c);border-radius:16px}#ms text{font:700 15px Rubik,sans-serif;fill:var(--k);text-anchor:middle}
+#pb{width:min(100%,300px);height:14px;border-radius:7px;background:#e0ab10;overflow:hidden}#pb i{display:block;height:100%;width:0;background:var(--o)}
+#hr{flex:1;height:46px;accent-color:var(--o)}#hv{font-weight:700;font-size:20px;min-width:58px;text-align:right}
+#dt{display:flex;gap:5px}#dt button{flex:1 1 auto;padding:0 5px;min-height:46px;font-size:14px;background:none;color:var(--k);border:2px solid var(--k)}#dt [aria-pressed=true]{background:var(--k);color:#fff}
+#ad{flex:none;height:56px;background:#ddd9e8;display:grid;place-items:center;font-size:14px}#bk{background:none;color:var(--k);padding:0 10px 0 0;min-height:44px;font-size:15px}
 </style></head><body>
-<style>
-#top{background:var(--f);color:var(--fi);padding:14px 0 26px}#top .m{color:#4b4000}#top button{background:var(--fi);color:#fff}#top button.s{background:none;color:var(--fi)}
-#top b{font-size:22px;font-weight:700}#top select,#top input[type=text]{background:#fff8dc;color:var(--fi);border:0;border-radius:10px;height:46px;padding:0 12px;font-size:16px}
-#top :focus-visible{outline-color:var(--fi)}
-#dial{display:block;width:min(100%,330px);margin:12px auto 0;touch-action:none;cursor:grab}#dial text{font:700 16px Rubik,sans-serif;fill:var(--fi);text-anchor:middle}
-#gr{width:100%;height:44px;accent-color:#241f3a}#top h1{font-size:34px;line-height:1.05;margin-top:18px}#dt{justify-content:center;margin-top:6px;gap:6px}#dt{flex-wrap:nowrap!important;gap:4px!important}#top #dt button{min-height:44px;padding:0 6px;font-size:14px;flex:1 1 auto;background:none;color:#241f3a;border:1.5px solid #241f3a}#top #dt button[aria-pressed=true]{background:#241f3a;color:#fff}#st{text-align:center;font-weight:700;font-size:18px;min-height:27px;margin-top:4px}#hr{flex:1;height:44px;accent-color:#ee5a24}#hv{font-weight:700;font-size:20px;min-width:58px;text-align:right}#mw{position:relative;width:min(100%,330px);margin:12px auto 0}#mw #dial{width:100%;margin:0;position:relative}#gm{position:absolute;inset:0;border-radius:10px;overflow:hidden;display:none}#mw.on{width:min(100%,520px,46vh);aspect-ratio:1;position:sticky;top:6px;z-index:3;box-shadow:0 0 0 6px var(--f)}#mw.on #gm{display:block}#pp:not([hidden]){display:grid;gap:8px;margin-top:12px}#po{font-size:18px;min-height:54px!important}#mw.on #dial{position:absolute;inset:0;pointer-events:none}#mw.on #dial #ar{pointer-events:auto;cursor:grab;touch-action:none}#mw.on #dial text{fill:#fff;stroke:#241f3a;stroke-width:4px;paint-order:stroke}#bc:not([hidden]){display:grid;grid-template-columns:1fr 56px 64px 56px;gap:8px;align-items:center;margin:10px 0}#bc p{grid-column:1/-1}#top #bc b{font-size:16px;font-weight:500;align-self:center}#bc span{align-self:center}#bc button{padding:0;font-size:22px;touch-action:manipulation;user-select:none}#bc #rs{grid-column:1/-1;font-size:15px}#gm1,#gp1{padding:0;width:52px;flex:none}#bc span{white-space:nowrap;text-align:center;font-weight:500}#msg:empty{display:none}#msg{margin-top:8px;font-weight:500}
-</style>
-<header id="top"><div class="w">
-<div class="r" style="justify-content:space-between"><b>Bate Sol</b><select id="cid" aria-label="Cidade" style="max-width:62%"></select></div>
-<p id="lm" class="m" aria-live="polite" style="margin-top:6px"></p>
-<div id="cc" hidden style="margin-top:10px"><label for="co">Latitude, longitude</label><div class="r" style="flex-wrap:nowrap"><input type="text" id="co" placeholder="-10.9885, -37.0574" style="flex:1"><button id="cb">Usar</button></div></div>
-<h1 id="ve" aria-live="polite"></h1><p id="vs" style="margin-top:6px"></p>
-<div id="mw"><div id="gm"></div><svg id="dial" viewBox="0 0 330 330" aria-hidden="true"></svg></div>
-<p id="mm" aria-live="polite" style="text-align:center;margin-top:10px;font-weight:500"></p>
-<div id="pp" hidden><button id="po">É este o meu prédio</button><button id="pg" class="s">Ir para onde estou</button></div>
-<div class="r" style="justify-content:center;margin:8px 0"><button id="pt2" class="s" hidden>Trocar de prédio</button><button id="mb" class="s">Ver no mapa</button></div>
-<form id="mk" hidden><label for="ky">Cole a chave do Google Maps</label><div class="r" style="flex-wrap:nowrap"><input type="text" id="ky" autocomplete="off" spellcheck="false" style="flex:1"><button>Abrir mapa</button></div><p class="m">Teste: a chave fica só neste aparelho.</p></form>
-
-<div id="bc" hidden><p class="m">Ajuste até o desenho cobrir o telhado.</p><b>Frente</b><button data-s="wl" data-v="-1" aria-label="Diminuir Frente">−</button><span id="wv" aria-live="polite"></span><button data-s="wl" data-v="1" aria-label="Aumentar Frente">+</button><b>Fundo</b><button data-s="dl" data-v="-1" aria-label="Diminuir Fundo">−</button><span id="dv" aria-live="polite"></span><button data-s="dl" data-v="1" aria-label="Aumentar Fundo">+</button><b>Andares</b><button data-s="fl" data-v="-1" aria-label="Diminuir Andares">−</button><span id="fv" aria-live="polite"></span><button data-s="fl" data-v="1" aria-label="Aumentar Andares">+</button><button id="rs" class="s">Voltar ao tamanho padrão</button></div>
-<p id="st"></p>
-<div class="r" style="flex-wrap:nowrap"><button id="pl" style="min-width:104px">Animar</button><input type="range" id="hr" min="290" max="1130" aria-label="Hora do dia"><span id="hv"></span></div>
-<div class="r" id="dt"></div>
-<label for="gr" id="gl" style="display:block;margin-top:18px;text-align:center;font-weight:500"></label>
-<div class="r" style="flex-wrap:nowrap"><button id="gm1" class="s" aria-label="Girar 1 grau para a esquerda">−1°</button><input type="range" id="gr" min="0" max="359"><button id="gp1" class="s" aria-label="Girar 1 grau para a direita">+1°</button></div>
-<div class="r" style="justify-content:center"><button id="bu">Descobrir com o celular</button></div>
-<p id="msg" aria-live="polite" style="text-align:center"></p>
-<p class="m" style="text-align:center;margin-top:8px">Fique de frente para a janela e siga 3 passos. Não precisa entender de bússola.</p>
-</div></header>
-<style>
-.h{display:grid;grid-template-columns:92px 1fr;gap:4px 10px;align-items:center;font-size:14px}.h .t{display:flex;gap:2px;height:30px}.h .t i{flex:1;background:var(--ln);border-radius:3px}
-.h .t i.a{background:#ffcb2e}.h .t i.b{background:#ee5a24}.x{display:flex;justify-content:space-between;font-size:13px;color:var(--mu)}
-.k{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 5px 0 0;vertical-align:-1px}
-fieldset{border:0;padding:0;margin:0}.o{display:grid;grid-template-columns:1fr 1fr;gap:8px}.o label{border:1.5px solid var(--ln);border-radius:10px;padding:11px 12px;cursor:pointer;line-height:1.25}.o label:has(:checked){border-color:var(--ink);background:var(--ink);color:var(--bg)}.o label:has(:focus-visible){outline:3px solid var(--ac)}.o input{position:absolute;opacity:0}
-.c{display:flex;gap:10px;align-items:center;min-height:46px;margin-top:8px}.c input{width:22px;height:22px;accent-color:#ee5a24}
-#an .l{display:grid;grid-template-columns:36px 1fr 52px;gap:8px;align-items:center;font-size:14px;padding:3px 0}#an .l span{height:16px;display:flex;border-radius:3px;overflow:hidden;background:var(--ln)}#an .l i{display:block}
-#sv li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--ln);padding:10px 0}#sv{list-style:none;padding:0;margin:12px 0 0}#sv button{min-height:44px;flex:none}
-#no{flex:1;height:46px;border:1.5px solid var(--ln);background:none;border-radius:10px;padding:0 12px}
-#ad{position:fixed;inset:auto 0 0;background:var(--ln);color:var(--ink);height:60px;display:grid;place-items:center;font-size:14px;border-top:1px solid var(--mu)}
-dialog{border:0;border-radius:14px;padding:26px;max-width:min(400px,90vw);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000b}
-</style>
-<main class="w">
-<h2>Quando o sol entra</h2>
-<div class="h" id="ho"></div><div class="h"><span></span><div class="x"><span>5h</span><span>8h</span><span>12h</span><span>15h</span><span>18h</span></div></div>
-<p class="m" style="margin-top:8px"><i class="k" style="background:#ffcb2e"></i>de raspão <i class="k" style="background:#ee5a24;margin-left:12px"></i>forte</p>
-<h2>O que tem na frente?</h2>
-<fieldset><legend class="m" style="margin-bottom:8px">Olhe reto pela janela, na altura do seu andar.</legend><div class="o" id="ob"></div></fieldset>
-<label class="c"><input type="checkbox" id="va"> Tem varanda ou marquise por cima</label>
-<h2>O ano inteiro</h2><div id="an"></div>
-<h2>Comparar imóveis</h2>
-<form class="r" id="fo" style="flex-wrap:nowrap"><input id="no" maxlength="40" placeholder="Ex.: Atalaia, 3º andar, sala" aria-label="Nome do imóvel"><button>Salvar</button></form>
-<ul id="sv"></ul>
-<p class="m" style="margin:28px 0">Protótipo. Cálculo para céu limpo. Os obstáculos são aproximados e a bússola pode errar perto de metal, grades e carros. Sua localização e os imóveis salvos ficam só neste aparelho.</p>
-</main>
-<div id="ad">Espaço do anúncio (banner)</div>
-<style>
-#wz{padding:20px;width:min(420px,94vw);max-width:none;max-height:94vh}#wz h2{margin:4px 0 8px;font-size:24px}#wz svg{display:block;width:100%;max-width:290px;margin:12px auto;background:#fff8dc;border-radius:14px}#wz .b{display:grid;gap:8px;margin-top:16px}#wz .p{display:flex;gap:6px;margin-bottom:12px}#wz .p i{flex:1;height:5px;border-radius:3px;background:var(--ln)}#wz .p i.a{background:#ee5a24}
-#wz .t{font-size:17px}#ws{font-weight:700;font-size:19px;text-align:center;min-height:56px;margin-top:10px}#wz text{font:700 15px Rubik,sans-serif;fill:#241f3a;text-anchor:middle}#wb{height:12px;border-radius:6px;background:var(--ln);overflow:hidden}#wb i{display:block;height:100%;width:0;background:#ee5a24}
-</style>
-<dialog id="wz" aria-labelledby="wh"><div class="p" aria-hidden="true"><i></i><i></i><i></i></div><h2 id="wh"></h2><div id="wc"></div><div class="b" id="wa"></div></dialog>
-<dialog id="dl"><h2 style="margin-top:0">Espaço do anúncio</h2><p>Aqui entraria um vídeo curto. Depois dele, o relatório do ano é liberado.</p><button id="dk" style="margin-top:18px;width:100%"></button></dialog>
+<div id="top"></div>
+<div id="st"><div id="gm"></div><svg id="ov" viewBox="0 0 330 330" aria-hidden="true"></svg><button id="me" hidden>Onde estou</button><div id="ms" hidden></div></div>
+<div id="sh"></div>
+<div id="ad" hidden>Espaço do anúncio (banner)</div>
 <script>{
 const $=i=>document.getElementById(i),R=Math.PI/180,G=[[50,27,4,-19,-43,-65,-87,-108,-126,-143,-158,-172,-183,-193,-201,-207,-212,-216,-220],[35,12,-11,-35,-58,-81,-103,-123,-141,-158,-173,-185,-196,-205,-213,-219,-223,-227,-230],[21,-2,-26,-49,-73,-95,-117,-136,-154,-170,-184,-197,-207,-215,-222,-228,-232,-235,-238],[7,-16,-39,-63,-86,-108,-129,-148,-166,-181,-194,-206,-215,-223,-229,-234,-238,-241,-243],[-6,-28,-52,-75,-98,-119,-139,-158,-175,-189,-202,-213,-222,-229,-234,-238,-241,-244,-245],[-17,-40,-63,-86,-108,-129,-148,-166,-182,-196,-208,-218,-226,-232,-237,-240,-242,-244,-244],[-28,-50,-73,-95,-116,-137,-156,-173,-188,-201,-212,-221,-228,-234,-238,-240,-241,-241,-240],[-37,-59,-81,-103,-124,-143,-161,-178,-192,-204,-214,-223,-229,-233,-236,-238,-238,-236,-234],[-45,-67,-88,-109,-129,-148,-165,-181,-194,-206,-215,-223,-228,-231,-233,-233,-232,-230,-226],[-53,-74,-94,-115,-134,-152,-168,-183,-196,-206,-215,-221,-225,-228,-229,-228,-225,-221,-216],[-59,-79,-99,-119,-137,-155,-170,-184,-196,-205,-213,-218,-222,-223,-223,-221,-217,-212,-206],[-64,-84,-104,-122,-140,-156,-171,-184,-195,-204,-210,-215,-217,-218,-216,-213,-208,-202,-194],[-69,-88,-107,-125,-142,-157,-171,-183,-193,-201,-207,-210,-212,-211,-209,-204,-198,-191,-183],[-73,-91,-109,-127,-143,-157,-170,-182,-191,-198,-203,-205,-206,-204,-201,-196,-189,-181,-172],[-77,-94,-112,-128,-143,-157,-169,-180,-188,-194,-198,-200,-199,-197,-193,-187,-179,-170,-161],[-80,-97,-113,-129,-144,-157,-168,-177,-185,-190,-193,-194,-193,-189,-184,-178,-170,-160,-150],[-83,-99,-115,-130,-143,-156,-166,-175,-181,-186,-188,-188,-186,-182,-176,-169,-161,-151,-141],[-85,-101,-116,-130,-143,-154,-164,-172,-177,-181,-182,-182,-179,-174,-168,-161,-152,-142,-132]];
-const C=[['Aracaju',-10.95,-37.07],['Belém',-1.46,-48.5],['Belo Horizonte',-19.92,-43.94],['Boa Vista',2.82,-60.67,-4],['Brasília',-15.79,-47.88],['Campo Grande',-20.47,-54.62,-4],['Cuiabá',-15.6,-56.1,-4],['Curitiba',-25.43,-49.27],['Florianópolis',-27.6,-48.55],['Fortaleza',-3.73,-38.52],['Goiânia',-16.69,-49.26],['João Pessoa',-7.12,-34.86],['Macapá',.03,-51.07],['Maceió',-9.67,-35.74],['Manaus',-3.1,-60.02,-4],['Natal',-5.79,-35.21],['Palmas',-10.18,-48.33],['Porto Alegre',-30.03,-51.23],['Porto Velho',-8.76,-63.9,-4],['Recife',-8.05,-34.88],['Rio Branco',-9.97,-67.81,-5],['Rio de Janeiro',-22.91,-43.17],['Salvador',-12.97,-38.5],['São Luís',-2.53,-44.3],['São Paulo',-23.55,-46.63],['Teresina',-5.09,-42.8],['Vitória',-20.32,-40.34]];
-const OB=[['Vista livre',0],['Prédio distante',15],['Prédio próximo',35],['Prédio colado',60]],ME=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const Z=[[-10.95,-37.07],[-1.46,-48.5],[-19.92,-43.94],[2.82,-60.67,-4],[-15.79,-47.88],[-20.47,-54.62,-4],[-15.6,-56.1,-4],[-25.43,-49.27],[-3.73,-38.52],[-16.69,-49.26],[-8.05,-34.88],[-3.1,-60.02,-4],[-10.18,-48.33],[-30.03,-51.23],[-8.76,-63.9,-4],[-9.97,-67.81,-5],[-22.91,-43.17],[-12.97,-38.5],[-2.53,-44.3],[-23.55,-46.63]];
 const DN=['norte','nordeste','leste','sudeste','sul','sudoeste','oeste','noroeste'],dn=a=>DN[Math.round(a/45)%8];
-let S={c:0,la:null,lo:null,az:205,ob:0,va:false,sv:[],wl:20,dl:15,fl:4,pin:false},ad=false,live=false;
-try{const o=JSON.parse(localStorage.getItem('batesol'));if(o)S={...S,...o}}catch(e){}
-const save=()=>{try{localStorage.setItem('batesol',JSON.stringify(S))}catch(e){}};
-const place=()=>{if(S.c>=0){const c=C[S.c];return{la:c[1],lo:c[2],z:c[3]||-3}}let b=C[0],m=1e9;for(const c of C){const d=(c[1]-S.la)**2+(c[2]-S.lo)**2;if(d<m){m=d;b=c}}return{la:S.la,lo:S.lo,z:b[3]||-3}};
-const decl=()=>{const p=place(),y=(p.la+35)/2.5,x=(p.lo+75)/2.5,i=Math.max(0,Math.min(16,Math.floor(y))),j=Math.max(0,Math.min(17,Math.floor(x))),u=y-i,v=x-j;return((G[i][j]*(1-v)+G[i][j+1]*v)*(1-u)+(G[i+1][j]*(1-v)+G[i+1][j+1]*v)*u)/10};
+let la=null,lo=null,az=180,src='',scr=0,map=null,sel=null,me=null;
+const place=()=>{let b=Z[0],m=1e9;for(const c of Z){const d=(c[0]-la)**2+(c[1]-lo)**2;if(d<m){m=d;b=c}}return{la,lo,z:b[2]||-3}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const decl=()=>{const y=(la+35)/2.5,x=(lo+75)/2.5,i=Math.max(0,Math.min(16,Math.floor(y))),j=Math.max(0,Math.min(17,Math.floor(x))),u=y-i,v=x-j;return((G[i][j]*(1-v)+G[i][j+1]*v)*(1-u)+(G[i+1][j]*(1-v)+G[i+1][j+1]*v)*u)/10};
 function sun(n,m,p){const c=Math.cos,s=Math.sin,g=2*Math.PI/365*(n-1+(m-p.z*60-720)/1440);
 const eq=229.18*(.000075+.001868*c(g)-.032077*s(g)-.014615*c(2*g)-.040849*s(2*g)),d=.006918-.399912*c(g)+.070257*s(g)-.006758*c(2*g)+.000907*s(2*g)-.002697*c(3*g)+.00148*s(3*g);
 const H=((m+eq+4*p.lo-60*p.z)/4-180)*R,l=p.la*R,E=-c(d)*s(H),N=s(d)*c(l)-c(d)*s(l)*c(H),U=s(l)*s(d)+c(l)*c(d)*c(H);return{E,N,U}}
-function wall(n,m,p){const k=sun(n,m,p);if(k.U<=.01)return 0;const f=k.E*Math.sin(S.az*R)+k.N*Math.cos(S.az*R);if(f<=0)return 0;
-const pr=Math.atan2(k.U,f)/R;if(pr<OB[S.ob][1]||S.va&&pr>55)return 0;return 1353*Math.pow(.7,Math.pow(1/k.U,.678))*f}
-const day=(n,p)=>{const o=[];for(let m=300;m<1140;m+=5)o.push(wall(n,m,p));return o};
-const sum=(o,f)=>o.reduce((t,x,i)=>t+(f(x,300+i*5)?5/60:0),0),MIN=60,ST=300;
-const hm=h=>{const t=Math.round(h*12)*5,a=Math.floor(t/60),b=t%60;return a?a+'h'+(b?String(b).padStart(2,'0'):''):b+' min'};
+const inc=k=>k.E*Math.sin(az*R)+k.N*Math.cos(az*R),hit=k=>k.U>.017&&inc(k)>.05;
+const hm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const doy=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/864e5)+1;
-function calc(){const p=place(),Y=ME.map((_,i)=>{const o=day(Math.round(i*30.42)+21,p);return{a:sum(o,(x,m)=>x>MIN&&m<720),b:sum(o,(x,m)=>x>MIN&&m>=720),ea:o.reduce((t,x,i)=>t+(300+i*5<720?x:0),0)/12e3,eb:o.reduce((t,x,i)=>t+(300+i*5>=720?x:0),0)/12e3}});
-const av=k=>Y.reduce((t,y)=>t+y[k],0)/12,a=av('ea'),b=av('eb'),h=Y.map(y=>y.a+y.b);
-const v=a+b<.35?'Pega pouco sol':b>1.6*a?'Pega sol da tarde':a>1.6*b?'Pega sol da manhã':'Pega sol de manhã e à tarde';return{p,Y,v,h}}
-function draw(){const{p,Y,v,h}=calc(),mx=Math.max(...h),mn=Math.min(...h);
-$('ve').textContent=v;$('vs').textContent=mx<.1?'O sol direto não chega nesta janela em nenhum mês.':mx-mn<.75?'Cerca de '+hm(mx)+' de sol direto por dia, o ano todo.':'De '+(mn<.1?'zero':hm(mn))+' em '+ME[h.indexOf(mn)]+' a '+hm(mx)+' em '+ME[h.indexOf(mx)]+', por dia.';
-$('gl').textContent='Janela para '+dn(S.az)+' ('+S.az+'°)';$('gr').value=S.az;$('gr').setAttribute('aria-valuetext',dn(S.az)+', '+S.az+' graus');
-const n=doy(new Date());scene();
-$('ho').innerHTML=[['Hoje',n],['21 dez',355],['20 mar',79],['21 jun',172]].map(([t,k])=>{const o=day(k,p);let b='';for(let i=0;i<28;i++){const x=(o[i*6]+o[i*6+3]+o[i*6+5])/3;b+=`<i class="${x>ST?'b':x>MIN?'a':''}"></i>`}return`<span>${t}<br><b style="font-weight:500">${hm(sum(o,x=>x>MIN))}</b></span><div class="t" role="img" aria-label="${hm(sum(o,x=>x>ST))} de sol forte">${b}</div>`}).join('');
-$('an').innerHTML=ad?Y.map((y,i)=>`<div class="l"><b style="font-weight:500">${ME[i]}</b><span><i style="width:${y.a/13*100}%;background:#5b8def"></i><i style="width:${y.b/13*100}%;background:#ee5a24"></i></span><span style="background:none">${hm(y.a+y.b)}</span></div>`).join('')+'<p class="m"><i class="k" style="background:#5b8def"></i>antes do meio-dia <i class="k" style="background:#ee5a24;margin-left:12px"></i>depois do meio-dia</p>':'<p class="m" style="margin-bottom:10px">Horas de sol mês a mês, de manhã e à tarde.</p><button id="ga">Ver anúncio e liberar</button>';
-if(!ad)$('ga').onclick=gate}
-let mp=null,pk=false;const DT=[['Hoje',0],['Verão',355],['Outono',79],['Inverno',172],['Primavera',266]];let di=0,tk=null;
-const V=(a,r)=>[165+Math.sin(a*R)*r,165-Math.cos(a*R)*r],P=a=>a.map(p=>p.map(x=>x.toFixed(1)).join()).join(' '),dd=()=>DT[di][1]||doy(new Date());
-const xy=k=>V(Math.atan2(k.E,k.N)/R,125*(90-Math.asin(Math.max(0,k.U))/R)/90);
-function arc(k,p){let d='';for(let m=280;m<1150;m+=10){const s=sun(k,m,p);if(s.U>=0)d+=(d?'L':'M')+xy(s).map(x=>x.toFixed(1)).join(' ')}return d}
-function scene(){const p=place(),n=dd(),m=+$('hr').value,k=sun(n,m,p),up=k.U>-.0145,s=xy(k),az=Math.atan2(k.E,k.N)/R,w=wall(n,m,p)>0;
-const mu=mp?156543.034*Math.cos(p.la*R)/2**(mp.getZoom()||20)*$('mw').clientWidth/330:0,bw=mp?S.wl/2/mu:30,bd=mp?S.dl/2/mu:30,hh=mp?S.fl*3/mu:30,vt=V(S.az+90,1),vf=V(S.az,1),c=[[bd,-bw],[bd,bw],[-bd,bw],[-bd,-bw]].map(([a,b])=>[165+a*(vf[0]-165)+b*(vt[0]-165),165+a*(vf[1]-165)+b*(vt[1]-165)]),hit=a=>up&&k.E*Math.sin(a*R)+k.N*Math.cos(a*R)>0;let sh='';
-if(up){const o=V(az+180,Math.min(hh*Math.sqrt(1-k.U*k.U)/Math.max(k.U,.01),400)),q=c.map(z=>[z[0]+o[0]-165,z[1]+o[1]-165]);sh=[q,...c.map((z,i)=>[z,c[(i+1)%4],q[(i+1)%4],q[i]])].map(z=>`<polygon points="${P(z)}"/>`).join('')}
-if(pk){$('dial').innerHTML='<circle cx="165" cy="165" r="34" fill="#ffcb2e" fill-opacity=".25" stroke="#fff" stroke-width="7"/><circle cx="165" cy="165" r="34" fill="none" stroke="#ee5a24" stroke-width="4"/><path d="M165 119v26M165 185v26M119 165h26M185 165h26" stroke="#fff" stroke-width="7"/><path d="M165 119v26M165 185v26M119 165h26M185 165h26" stroke="#ee5a24" stroke-width="4"/>';return}
-const wl=c.map((z,i)=>`<path d="M${z}L${c[(i+1)%4]}" stroke="${hit(S.az+i*90)?'#ee5a24':'#241f3a'}" stroke-width="6" stroke-linecap="round"/>`).join('');
-if(mp){$('wv').textContent=S.wl+' m';$('dv').textContent=S.dl+' m';$('fv').textContent=S.fl}
-const f=V(S.az,bd),t=V(S.az+90,Math.min(13,bw*.45)),W=[f[0]+t[0]-165,f[1]+t[1]-165],X=[f[0]-t[0]+165,f[1]-t[1]+165];
-$('dial').innerHTML=`<defs><clipPath id="cl"><circle cx="165" cy="165" r="125"/></clipPath></defs><circle cx="165" cy="165" r="125" fill="${up?'#fff8dc':'#8d86ad'}" fill-opacity="${mp?up?0:.55:1}" stroke="#fff" stroke-width="${mp?1.5:0}"/><g clip-path="url(#cl)" fill="${mp?'#120d33':'#8d86ad'}" opacity="${mp?.6:1}">${sh}</g><polygon points="${P(c)}" fill="#fff" fill-opacity="${mp?.25:1}"/>${wl}`+DT.slice(1).filter(z=>Math.abs(z[1]-n)>6).map(z=>`<path d="${arc(z[1],p)}" fill="none" stroke="${mp?'#fff':'#a08a2a'}" stroke-width="1.3" stroke-dasharray="3 6"/>`).join('')+`<path d="${arc(n,p)}" fill="none" stroke="#ee5a24" stroke-width="3"/>`+(w?`<polygon points="${P([s,W,X])}" fill="#ffb000" opacity=".55"/>`:'')+`<path d="M${W}L${X}" stroke="#241f3a" stroke-width="13"/><path d="M${W}L${X}" stroke="${w?'#ffcb2e':'#7fd0ff'}" stroke-width="8"/><path d="M${V(S.az,Math.min(bd+12,104))}L${V(S.az,120)}" stroke="#241f3a" stroke-width="3" stroke-dasharray="2 5"/><polygon points="${P([V(S.az,143),V(S.az-7,113),V(S.az,119),V(S.az+7,113)])}" fill="${mp?'#ffcb2e':'#241f3a'}" stroke="#241f3a" stroke-width="2"/><circle id="ar" cx="${V(S.az,128)[0]}" cy="${V(S.az,128)[1]}" r="26" fill="transparent"/>`+(up?`<circle cx="${s[0]}" cy="${s[1]}" r="13" fill="#ffb000" stroke="#ee5a24" stroke-width="4"/>`:'')+[['N',0],['L',90],['S',180],['O',270]].map(([z,a])=>`<text x="${V(a,mp?112:154)[0]}" y="${V(a,mp?112:154)[1]+6}">${z}</text>`).join('');
-$('hv').textContent=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-$('st').textContent=!up?'Sol abaixo do horizonte':w?'Sol batendo na janela':k.U<.02?'Sol no horizonte':hit(S.az)?'Sol tapado na janela':'Janela na sombra'}
-function halt(){clearInterval(tk);tk=null;$('pl').textContent='Animar'}
-function play(){halt();const p=place(),n=dd();let a=290,b=1130;while(a<700&&sun(n,a,p).U<0)a+=5;while(b>800&&sun(n,b,p).U<0)b-=5;if(+$('hr').value>=b||+$('hr').value<a)$('hr').value=a;$('pl').textContent='Pausar';tk=setInterval(()=>{$('hr').value=+$('hr').value+4;scene();if(+$('hr').value>=b)halt()},50)}
-function nowT(){const d=new Date(),m=d.getHours()*60+d.getMinutes();$('hr').value=sun(doy(d),m,place()).U>0?m:900}
-$('dt').innerHTML=DT.map((d,i)=>`<button data-d="${i}" aria-pressed="${!i}">${d[0]}</button>`).join('');
-$('dt').onclick=e=>{const b=e.target.closest('button');if(!b)return;halt();di=+b.dataset.d;for(const x of $('dt').children)x.setAttribute('aria-pressed',x===b);if(di){$('hr').value=290;play()}else{nowT();scene()}};
-$('pl').onclick=()=>tk?halt():play();$('hr').oninput=()=>{halt();scene()};nowT();
-function list(){$('sv').replaceChildren(...S.sv.map((x,i)=>{const l=document.createElement('li'),d=document.createElement('div'),b=document.createElement('button'),t=document.createElement('b'),s=document.createElement('div');t.textContent=x.n;s.textContent=x.v+'. '+x.s;s.className='m';d.append(t,s);b.textContent='Excluir';b.className='s';b.setAttribute('aria-label','Excluir '+x.n);b.onclick=()=>{S.sv.splice(i,1);save();list()};l.append(d,b);return l}))}
-const set=a=>{S.az=((Math.round(a)%360)+360)%360;save();draw()};
-function gate(){let n=3;const b=$('dk');b.disabled=true;b.textContent='Aguarde '+n;$('dl').showModal();const t=setInterval(()=>{if(--n>0)b.textContent='Aguarde '+n;else{clearInterval(t);b.disabled=false;b.textContent='Ver o relatório'}},1000);$('dl').onclose=()=>{clearInterval(t);if(!b.disabled){ad=true;draw()}};b.onclick=()=>$('dl').close()}
-let vx=0,vy=0,got=0,prm=null,rel=0,nul=0,tilt=0,last=0,sn=null,why='';
-function head(h){if(!live)return;const a=(h+decl())*R;if(!got){vx=Math.sin(a);vy=Math.cos(a)}got=1;vx=vx*.85+Math.sin(a)*.15;vy=vy*.85+Math.cos(a)*.15;
-const n=performance.now();if(n-last<70)return;last=n;meter(((Math.round(Math.atan2(vx,vy)/R))+360)%360,a)}
-function ori(e){if(typeof e.webkitCompassHeading==='number'&&e.webkitCompassHeading>=0){tilt=Math.abs(e.beta||0)>35||Math.abs(e.gamma||0)>35;return head(e.webkitCompassHeading)}
-if(e.alpha==null){nul=1;return}if(e.type!=='deviceorientationabsolute'&&!e.absolute){rel=1;return}
-tilt=Math.abs(e.beta||0)>35||Math.abs(e.gamma||0)>35;head(360-e.alpha)}
-function sensor(){if(!self.AbsoluteOrientationSensor){why='sem sensor de norte no navegador';return}
-try{sn=new AbsoluteOrientationSensor({frequency:20});sn.onreading=()=>{const[x,y,z,w]=sn.quaternion;tilt=1-2*(x*x+y*y)<.8;head(Math.atan2(2*(x*y-w*z),1-2*(x*x+z*z))/R)};sn.onerror=e=>{why=e.error&&e.error.name||'erro do sensor'};sn.start()}catch(e){why=e.name||'erro do sensor'}}
-const EV=['deviceorientationabsolute','deviceorientation'];
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function stop(t){live=false;EV.forEach(e=>removeEventListener(e,ori));if(sn){try{sn.stop()}catch(e){}sn=null}if(t)fail(t)}
-try{self.claude?.use?.('permissions').then(x=>prm=x).catch(()=>{})}catch(e){}
-let run=0,buf=[],since=0,mz=0,prev=null;
-const LUG={norte:'o norte',nordeste:'o nordeste',leste:'o leste, onde o sol nasce',sudeste:'o sudeste',sul:'o sul',sudoeste:'o sudoeste',oeste:'o oeste, onde o sol se põe',noroeste:'o noroeste'};
-function pane(n,h,c,b){[...$('wz').querySelectorAll('.p i')].forEach((x,i)=>x.className=i<n?'a':'');$('wh').textContent=h;$('wc').innerHTML=c;$('wa').replaceChildren(...b.map(([x,f,s])=>{const e=document.createElement('button');e.textContent=x;if(s)e.className='s';e.onclick=f;return e}));if(!$('wz').open)$('wz').showModal()}
-const shut=()=>$('wz').close();
-function w1(){pane(1,'Fique de frente para a janela','<svg viewBox="0 0 290 170" role="img" aria-label="Pessoa em pé dentro de casa, olhando para fora pela janela"><rect x="178" width="112" height="170" fill="#cfeeff"/><circle cx="250" cy="42" r="17" fill="#ffb000"/><rect x="170" width="12" height="42" fill="#241f3a"/><rect x="170" y="112" width="12" height="58" fill="#241f3a"/><rect x="173" y="42" width="6" height="70" fill="#7fd0ff"/><circle cx="82" cy="52" r="15" fill="#241f3a"/><path d="M82 70v52M82 122l-13 38M82 122l13 38M82 84l26 12" stroke="#241f3a" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M106 52h46m-10-9l11 9-11 9" stroke="#ee5a24" stroke-width="5" fill="none" stroke-linecap="round"/><text x="236" y="152">fora</text><text x="30" y="152">dentro</text></svg><p class="t">Olhe para fora, reto, como quem aprecia a vista. É para esse lado que a janela "olha".</p><p class="m" style="margin-top:8px">Se tiver grade ou esquadria de metal, fique a um passo dela. Metal e capa com ímã atrapalham a medição.</p>',[['Já estou de frente',w2],['Cancelar',shut,1]])}
-function w2(){pane(2,'Deite o celular na mão','<svg viewBox="0 0 290 190" role="img" aria-label="Visto de cima: celular deitado, com a parte de cima apontando para a janela"><rect width="290" height="40" fill="#cfeeff"/><rect y="38" width="95" height="12" fill="#241f3a"/><rect x="195" y="38" width="95" height="12" fill="#241f3a"/><rect x="95" y="41" width="100" height="6" fill="#7fd0ff"/><text x="145" y="26">fora</text><rect x="116" y="84" width="58" height="98" rx="10" fill="#241f3a"/><rect x="121" y="94" width="48" height="78" rx="4" fill="#ffcb2e"/><path d="M145 158V62m-13 14l13-15 13 15" stroke="#ee5a24" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="232" y="112">tela para</text><text x="232" y="131">cima</text><text x="56" y="112">topo para</text><text x="56" y="131">a janela</text></svg><p class="t">Segure o celular <b>deitado, como uma bandeja</b>, com a tela para cima. A parte de cima dele, onde fica a câmera de selfie, aponta para fora da janela.</p>',[['Começar a medir',w3],['Voltar',w1,1]])}
-function w3(){pane(3,'Segure parado','<svg id="wr" viewBox="0 0 290 250" aria-hidden="true"></svg><p id="ws" aria-live="polite">Procurando a direção…</p><div id="wb"><i></i></div><p class="m" style="margin-top:8px">A medição termina sozinha quando o celular ficar parado por alguns segundos.</p>',[['Cancelar',shut,1]]);rose(null);start()}
-function rose(z){const C=(a,q)=>[145+Math.sin((a-(z||0))*R)*q,130-Math.cos((a-(z||0))*R)*q],d=new Date(),k=sun(doy(d),d.getHours()*60+d.getMinutes(),place()),q=C(Math.atan2(k.E,k.N)/R,66);
-$('wr').innerHTML='<circle cx="145" cy="130" r="92" fill="#ffe48a"/>'+(z==null?'':[['Norte',0],['Leste',90],['Sul',180],['Oeste',270]].map(([x,a])=>`<text x="${C(a,104)[0]}" y="${C(a,104)[1]+5}">${x}</text>`).join('')+(k.U>.05?`<circle cx="${q[0]}" cy="${q[1]}" r="10" fill="#ffb000" stroke="#ee5a24" stroke-width="3"/><text x="${q[0]}" y="${q[1]+26}">sol agora</text>`:''))+'<rect x="121" y="92" width="48" height="82" rx="9" fill="#241f3a"/><path d="M145 156V58m-13 14l13-15 13 15" stroke="#ee5a24" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M95 12h100" stroke="#7fd0ff" stroke-width="9"/><path d="M40 12h55M195 12h55" stroke="#241f3a" stroke-width="9"/>'}
-let said='';const say=x=>{if(x!==said&&$('ws')){said=x;$('ws').textContent=x}};
-function meter(z,a){if(!$('ws'))return;const n=performance.now();buf.push([n,Math.sin(a),Math.cos(a)]);while(n-buf[0][0]>1200)buf.shift();rose(z);
-const m=Math.hypot(buf.reduce((s,b)=>s+b[1],0),buf.reduce((s,b)=>s+b[2],0))/buf.length,ok=!tilt&&m>.998&&buf.length>4;if(!ok)since=0;else if(!since)since=n;
-const p=since?Math.min(1,(n-since)/2500):0;$('wb').firstChild.style.width=p*100+'%';say(tilt?'Deite mais o celular, como uma bandeja':ok?'Isso! Continue parado…':'Aponte para fora e fique parado');
-if(p>=1){mz=z;stop();try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}done()}}
-function done(){const d=dn(mz),o=S.az;S.az=mz;const v=calc().v;S.az=o;const df=prev==null?0:Math.abs((mz-prev+540)%360-180),bad=df>25;
-pane(3,'Pronto!',`<p class="t">Sua janela olha para <b>${LUG[d]}</b> (${mz}°).</p><p style="font-size:26px;font-weight:700;line-height:1.15;margin:14px 0">${v}</p>`+(bad?`<p class="t"><b>Atenção:</b> deu ${Math.round(df)}° de diferença da medição anterior. Se for a mesma janela, afaste-se de metal, faça um 8 no ar com o celular e meça de novo. Se variar outra vez, marque pelo mapa.</p>`:prev==null?'<p class="m">Dica: meça duas vezes. Números parecidos são um bom sinal.</p>':'<p class="m">Bateu com a medição anterior. Bom sinal.</p>'),[['Usar este resultado',()=>{set(mz);shut();$('msg').textContent='Direção medida: '+d+' ('+mz+'°). '+(mp?'Confira no mapa: as paredes do desenho devem ficar paralelas ao telhado. Acerte com −1° e +1°.':'Abra o mapa para conferir e acertar.')}],['Medir de novo',()=>w3(),1]]);prev=mz}
-function fail(t){if(!$('wz').open)return;pane(3,'Não consegui medir',`<p class="t">${t}</p><p class="m" style="margin-top:10px">Você também pode marcar a direção no mapa, girando a seta amarela.</p>`,[['Tentar de novo',w3],['Marcar no mapa',()=>{shut();if(!mp)$('mb').click()},1]])}
-$('wz').onclose=()=>{run++;if(live)stop()};
-$('bu').onclick=()=>{$('msg').textContent='';w1()};
-async function start(){if(live)return;const me=++run,off=()=>got||!live||me!==run;live=true;got=rel=nul=0;why='';buf=[];since=0;
-EV.forEach(e=>addEventListener(e,ori));let den=false;
+const DT=[['Hoje',0],['Verão',355,'No verão'],['Outono',79,'No outono'],['Inverno',172,'No inverno'],['Primavera',266,'Na primavera']];let di=0;const dd=()=>DT[di][1]||doy(new Date());
+function answer(){const p=place(),n=dd(),r=[];let s=-1,a=0,b=0;for(let m=280;m<=1140;m++){const k=sun(n,m,p),h=m<1140&&hit(k);if(h){const e=1353*Math.pow(.7,Math.pow(1/k.U,.678))*inc(k)/6e4;m<720?a+=e:b+=e}if(h&&s<0)s=m;if(!h&&s>=0){if(m-s>9)r.push([s,m-1]);s=-1}}
+const t=new Date(),w=di?DT[di][2]:'Hoje, '+t.getDate()+'/'+(t.getMonth()+1);
+return{h:!r.length?'Não pega sol direto':a+b<.35?'Quase não pega sol':b>1.6*a?'Pega sol da tarde':a>1.6*b?'Pega sol da manhã':'Pega sol de manhã e à tarde',s:w+(r.length?', das '+r.map(x=>hm(x[0])+' às '+hm(x[1])).join(' e das '):'')}}
+/* desenho sobre o mapa */
+const V=(a,r)=>[165+Math.sin(a*R)*r,165-Math.cos(a*R)*r],xy=k=>V(Math.atan2(k.E,k.N)/R,125*(90-Math.asin(Math.max(0,k.U))/R)/90),J=a=>a.map(x=>x.toFixed(1)).join(' ');
+const win=l=>{const t=V(az+90,17),f=V(az,27),o=V(az,34),A=[f[0]+t[0]-165,f[1]+t[1]-165],B=[f[0]-t[0]+165,f[1]-t[1]+165];return{A,B,s:`<path d="M${J(A)}L${J(B)}" stroke="#241f3a" stroke-width="15" stroke-linecap="round"/><path d="M${J(A)}L${J(B)}" stroke="${l?'#ffcb2e':'#7fd0ff'}" stroke-width="9" stroke-linecap="round"/>`}};
+const arrow=c=>`<path d="M${J(V(az,44))}L${J(V(az,108))}" stroke="#241f3a" stroke-width="13" stroke-linecap="round"/><path d="M${J(V(az,44))}L${J(V(az,108))}" stroke="${c}" stroke-width="7" stroke-linecap="round"/><polygon points="${[V(az,146),V(az-10,103),V(az,113),V(az+10,103)].map(J).join(' ')}" fill="${c}" stroke="#241f3a" stroke-width="3" stroke-linejoin="round"/>`;
+const pin='<circle cx="165" cy="165" r="22" fill="#ffcb2e" fill-opacity=".35" stroke="#241f3a" stroke-width="8"/><circle cx="165" cy="165" r="22" fill="none" stroke="#fff" stroke-width="4"/>';
+function paint(){const o=$('ov');o.setAttribute('viewBox',scr===4?'8 8 314 314':'0 0 330 330');if(scr===1){o.innerHTML=sel?'<path d="M165 165c-7-20-27-28-27-50a27 27 0 0154 0c0 22-20 30-27 50z" fill="#ee5a24" stroke="#fff" stroke-width="4"/><circle cx="165" cy="114" r="10" fill="#fff"/>':'';return}
+if(scr===2){o.innerHTML=pin;return}
+if(scr===3){o.innerHTML='<circle class="d" cx="165" cy="165" r="150" fill="#120d33" fill-opacity=".25" stroke="#fff" stroke-width="2"/>'+pin+win(0).s+arrow('#ffcb2e');return}
+const p=place(),n=dd(),m=+$('hr').value,k=sun(n,m,p),up=k.U>-.0145,l=hit(k),s=xy(k),a=Math.atan2(k.E,k.N)/R,w=win(l);let d='';for(let i=280;i<1150;i+=10){const z=sun(n,i,p);if(z.U>=0)d+=(d?'L':'M')+J(xy(z))}
+const L=Math.min(30*Math.sqrt(1-k.U*k.U)/Math.max(k.U,.02),118),q=V(a+180,L);
+o.innerHTML=`<circle cx="165" cy="165" r="125" fill="#120d33" fill-opacity="${up?.12:.5}" stroke="#fff" stroke-width="2"/>`+(up?`<path d="M165 165L${J(q)}" stroke="#120d33" stroke-width="46" stroke-linecap="round" opacity=".5"/>`:'')+`<path d="${d}" fill="none" stroke="#fff" stroke-width="7"/><path d="${d}" fill="none" stroke="#ee5a24" stroke-width="4"/>`+(l?`<polygon points="${[s,w.A,w.B].map(J).join(' ')}" fill="#ffcb2e" opacity=".75"/>`:'')+pin+w.s+(up?`<circle cx="${s[0]}" cy="${s[1]}" r="15" fill="#ffb000" stroke="#fff" stroke-width="4"/>`:'')+[['N',0],['L',90],['S',180],['O',270]].map(([z,b])=>`<text x="${V(b,143)[0]}" y="${V(b,143)[1]+6}">${z}</text>`).join('');
+$('hv').textContent=hm(m);$('nw').textContent=!up?'O sol já se pôs ou ainda não nasceu':l?'Sol batendo na janela':'Janela na sombra'}
+/* mapa */
+let gk='';try{gk=localStorage.getItem('batesol-chave')||''}catch(e){}
+const api=()=>new Promise((ok,no)=>{if(self.google?.maps?.Map)return ok();const s=document.createElement('script');self.gmOk=ok;s.onerror=()=>{s.remove();no()};s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(gk)+'&v=weekly&loading=async&language=pt-BR&region=BR&callback=gmOk';document.head.append(s)});
+self.gm_authFailure=()=>{gk='';try{localStorage.removeItem('batesol-chave')}catch(e){}askKey('O Google recusou a chave. Confira e cole de novo.',1)};
+function askKey(t,again){scr=0;$('me').hidden=true;$('ov').innerHTML='';$('ad').hidden=true;$('top').innerHTML='<h1>Bate Sol</h1>';$('sh').innerHTML='';$('ms').hidden=false;$('ms').innerHTML=`<p style="max-width:320px">${t}</p><form class="f" id="kf" style="width:min(100%,340px)"><input id="ky" aria-label="Chave do Google Maps" autocomplete="off" spellcheck="false" placeholder="Chave do Google Maps"><button>Abrir</button></form><p class="m" style="max-width:320px">Versão de teste. A chave fica só neste aparelho.</p>`;
+$('kf').onsubmit=e=>{e.preventDefault();const k=$('ky').value.trim();if(!/^[\w-]{30,60}$/.test(k))return askKey('Essa chave parece incompleta. Copie de novo.',again);gk=k;try{localStorage.setItem('batesol-chave',k)}catch(e){}again?location.reload():boot()}}
+async function boot(){if(!gk)return askKey('Para testar, cole a chave do Google Maps.');$('ms').hidden=false;$('ms').innerHTML='<p>Abrindo o mapa…</p>';try{await api()}catch(e){$('ms').innerHTML='<p style="max-width:320px">O mapa não abriu. Confira a internet e tente de novo.</p><button id="rt">Tentar de novo</button>';$('rt').onclick=boot;return}
+map=new google.maps.Map($('gm'),{center:{lat:-14.2,lng:-51.9},zoom:4,mapTypeId:'hybrid',tilt:0,disableDefaultUI:true,zoomControl:true,clickableIcons:false,gestureHandling:'greedy',keyboardShortcuts:false});
+map.addListener('click',e=>{if(scr!==1)return;map.panTo(e.latLng);if(map.getZoom()<18){map.setZoom(19);hint('Agora toque no telhado do imóvel.');return}sel={lat:e.latLng.lat(),lng:e.latLng.lng()};find()});
+map.addListener('dragstart',()=>{if(scr===1&&sel){sel=null;find()}});
+new ResizeObserver(()=>{if(scr>1||sel)mid()}).observe($('st'));$('ms').hidden=true;go(1);gps()}
+const mid=()=>{const c=scr===1?sel:{lat:la,lng:lo};if(map&&c)map.setCenter(c)};
+const hint=t=>{const h=$('hi');if(h)h.textContent=t};
+let gid=0;function gps(ask){const id=++gid;hint('Procurando onde você está…');if(!navigator.geolocation)return hint('Digite o endereço ou aproxime o mapa.');
+navigator.geolocation.getCurrentPosition(g=>{if(id!==gid||scr!==1||sel)return;map.setCenter({lat:g.coords.latitude,lng:g.coords.longitude});map.setZoom(19);hint('Toque no telhado do imóvel.')},e=>{if(id===gid&&scr===1&&!sel)hint(e.code===1?'Digite o endereço, ou libere a localização do navegador.':'Não achei você. Digite o endereço.')},{enableHighAccuracy:true,timeout:12000,maximumAge:60000})}
+$('me').onclick=()=>{if(sel){sel=null;find()}gps()};
+async function search(q){gid++;const l=$('rl');l.innerHTML='<li>Buscando…</li>';try{const{Place}=await google.maps.importLibrary('places'),c=map.getCenter();const{places}=await Place.searchByText({textQuery:q,fields:['displayName','formattedAddress','location'],language:'pt-BR',region:'br',maxResultCount:5,...(map.getZoom()>9?{locationBias:{lat:c.lat(),lng:c.lng()}}:{})});if(scr!==1||!$('rl'))return;
+if(!places.length){l.innerHTML='<li>Não achei. Tente com rua, número e cidade.</li>';return}
+l.replaceChildren(...places.map(p=>{const i=document.createElement('li'),b=document.createElement('button');b.innerHTML='<b>'+esc(p.displayName)+'</b>'+esc(p.formattedAddress);b.onclick=()=>{l.innerHTML='';sel=null;find();map.setCenter(p.location);map.setZoom(19);hint('Toque no telhado do imóvel.')};i.append(b);return i}))}catch(e){if($('rl'))l.innerHTML='<li>A busca não respondeu. Aproxime o mapa e toque no imóvel.</li>'}}
+/* telas */
+function go(n,back){halt();if(live)stop();scr=n;if(!back)try{history[n===1&&!history.state?'replaceState':'pushState']({n},'')}catch(e){}$('ms').hidden=true;$('top').className='';$('ad').hidden=n!==4;$('me').hidden=n!==1;
+map.setOptions({gestureHandling:n===1?'greedy':'none',mapTypeId:n===1?'hybrid':'satellite',zoomControl:n===1});({1:t1,2:t2,3:t3,4:t4})[n]();paint();mid()}
+addEventListener('popstate',e=>{const n=e.state&&e.state.n;if(map&&n&&(n===1||la!=null))go(n,1)});
+const bk=(t,f)=>{$('top').innerHTML='<button id="bk">‹ Voltar</button>'+t;$('bk').onclick=f};
+function t1(){$('top').innerHTML='<form class="f" id="sf" role="search"><input id="q" type="search" enterkeyhint="search" aria-label="Endereço do imóvel" placeholder="Digite o endereço"><button>Buscar</button></form><ul id="rl" aria-live="polite"></ul>';$('sf').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(q){$('q').blur();search(q)}};find()}
+function find(){$('sh').innerHTML=sel?'<button id="ok" style="font-size:19px;min-height:58px">É este o imóvel</button><p class="m" style="text-align:center">Errou? Toque em outro telhado.</p>':'<h1 style="text-align:center;font-size:21px" id="hi" aria-live="polite">Toque no telhado do imóvel.</h1>';
+if(sel)$('ok').onclick=()=>{if(sel.lat<-35||sel.lat>7||sel.lng<-75||sel.lng>-30){$('sh').lastChild.textContent='Por enquanto o app só funciona no Brasil.';return}la=sel.lat;lo=sel.lng;map.setZoom(20);go(2)};paint()}
+function t2(){bk('<h1>Para que lado fica a janela?</h1>',()=>go(1));$('sh').innerHTML='<button id="a">Medir com o celular<br><small style="font-weight:400">Estou no imóvel, perto da janela</small></button><button id="b" class="s">Marcar no mapa<br><small style="font-weight:400">Estou longe ou prefiro o mapa</small></button>';$('a').style.minHeight=$('b').style.minHeight='64px';$('a').onclick=how;$('b').onclick=()=>{src='mapa';go(3)}}
+function how(){bk('<h1>Aponte o celular para a janela</h1>',()=>{$('ms').hidden=true;t2()});$('ms').hidden=false;$('ms').innerHTML='<svg viewBox="0 0 290 190" role="img" aria-label="Visto de cima: celular deitado, com a parte de cima apontando para a janela"><rect width="290" height="40" fill="#cfeeff"/><rect y="38" width="95" height="12" fill="#241f3a"/><rect x="195" y="38" width="95" height="12" fill="#241f3a"/><rect x="95" y="41" width="100" height="6" fill="#7fd0ff"/><text x="145" y="26">fora</text><rect x="116" y="84" width="58" height="98" rx="10" fill="#241f3a"/><rect x="121" y="94" width="48" height="78" rx="4" fill="#ffcb2e"/><path d="M145 158V62m-13 14l13-15 13 15" stroke="#ee5a24" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="232" y="112">tela para</text><text x="232" y="131">cima</text><text x="56" y="112">topo para</text><text x="56" y="131">a janela</text></svg><p style="max-width:330px">Fique de frente para a janela. Segure o celular <b>deitado, como uma bandeja</b>, com o topo apontando para fora.</p><p class="m" style="max-width:330px">Fique a um passo de grades e esquadrias de metal.</p>';$('sh').innerHTML='<button id="a">Começar</button>';$('a').onclick=meas}
+function meas(){bk('<h1>Segure parado</h1>',()=>{stop();how()});$('ms').hidden=false;$('ms').innerHTML='<svg id="wr" viewBox="0 0 290 250" aria-hidden="true"></svg><h1 id="ws" aria-live="polite" style="font-size:21px;min-height:50px;max-width:320px">Procurando a direção…</h1><div id="pb"><i></i></div><p class="m">Trava sozinho em poucos segundos.</p>';$('sh').innerHTML='<button id="a" class="s">Marcar no mapa</button>';$('a').onclick=()=>{src='mapa';go(3)};rose();start()}
+const rose=()=>{$('wr').innerHTML='<path d="M40 16h55M195 16h55" stroke="#241f3a" stroke-width="12"/><path d="M95 16h100" stroke="#7fd0ff" stroke-width="10"/><rect x="108" y="100" width="74" height="130" rx="13" fill="#241f3a"/><rect x="115" y="113" width="60" height="104" rx="5" fill="#ffcb2e"/><path d="M145 190V44m-17 18l17-19 17 19" stroke="#ee5a24" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'};
+function t3(){const c=src==='celular';bk(`<h1>${c?'É este o lado da sua janela?':'Gire a seta para o lado da janela'}</h1>`,()=>go(2));$('sh').innerHTML=`<p style="text-align:center" id="tx">${c?'Se não for, arraste a seta com o dedo.':'Arraste a seta com o dedo sobre o mapa.'}</p><button id="a" style="font-size:19px;min-height:58px">${c?'Sim, é este lado':'A janela é deste lado'}</button>`;$('a').onclick=()=>go(4)}
+function t4(){di=0;bk('<div id="an" aria-live="polite" style="flex:1"></div>',()=>go(3));$('top').className='f';$('bk').textContent='‹';$('bk').setAttribute('aria-label','Voltar');$('bk').style.fontSize='34px';$('sh').innerHTML='<p id="nw" style="text-align:center;font-weight:500"></p><div class="f"><button id="pl" style="min-width:104px;min-height:46px">Pausar</button><input type="range" id="hr" min="290" max="1130" value="290" aria-label="Hora do dia"><span id="hv"></span></div><div id="dt"></div><p class="m" style="text-align:center">Não considera prédios vizinhos. <a href="#" id="ot" style="color:inherit;font-weight:500">Ver outro imóvel</a></p>';
+$('dt').innerHTML=DT.map((d,i)=>`<button data-d="${i}" aria-pressed="${!i}">${d[0]}</button>`).join('');$('dt').onclick=e=>{const b=e.target.closest('button');if(!b)return;di=+b.dataset.d;for(const x of $('dt').children)x.setAttribute('aria-pressed',x===b);tell();$('hr').value=290;play()};
+$('pl').onclick=()=>tk?halt():play();$('hr').oninput=()=>{halt();paint()};$('ot').onclick=e=>{e.preventDefault();sel=null;go(1)};tell();
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){halt();$('hr').value=900}else play()}
+const tell=()=>{const a=answer();$('an').innerHTML=`<h1 style="font-size:31px">${a.h}</h1><p>${a.s}</p>`};
+let tk=null;function halt(){clearInterval(tk);tk=null;if($('pl'))$('pl').textContent='Animar'}
+function play(){halt();const p=place(),n=dd();let a=290,b=1130;while(a<700&&sun(n,a,p).U<0)a+=5;while(b>800&&sun(n,b,p).U<0)b-=5;if(+$('hr').value>=b||+$('hr').value<a)$('hr').value=a;$('pl').textContent='Pausar';paint();tk=setInterval(()=>{$('hr').value=+$('hr').value+4;paint();if(+$('hr').value>=b)halt()},50)}
+/* girar a seta */
+const turn=e=>{const b=$('ov').getBoundingClientRect();az=((Math.round(Math.atan2(e.clientX-b.left-b.width/2,-(e.clientY-b.top-b.height/2))/R))+360)%360;paint()};let drag=false;
+$('ov').addEventListener('pointerdown',e=>{if(scr===3){e.preventDefault();drag=true;try{$('ov').setPointerCapture(e.pointerId)}catch(x){}turn(e)}});$('ov').addEventListener('pointermove',e=>{if(drag&&scr===3)turn(e)});for(const x of['pointerup','pointercancel'])$('ov').addEventListener(x,()=>drag=false);
+/* bússola */
+let live=false,vx=0,vy=0,got=0,rel=0,nul=0,tilt=0,last=0,sn=null,why='',run=0,buf=[],since=0,said='';
+function head(h){if(!live)return;const a=(h+decl())*R;if(!got){vx=Math.sin(a);vy=Math.cos(a)}got=1;vx=vx*.85+Math.sin(a)*.15;vy=vy*.85+Math.cos(a)*.15;const n=performance.now();if(n-last<70)return;last=n;meter(((Math.round(Math.atan2(vx,vy)/R))+360)%360,a,n)}
+function ori(e){if(typeof e.webkitCompassHeading==='number'&&e.webkitCompassHeading>=0){tilt=Math.abs(e.beta||0)>35||Math.abs(e.gamma||0)>35;return head(e.webkitCompassHeading)}if(e.alpha==null){nul=1;return}if(e.type!=='deviceorientationabsolute'&&!e.absolute){rel=1;return}tilt=Math.abs(e.beta||0)>35||Math.abs(e.gamma||0)>35;head(360-e.alpha)}
+function sensor(){if(!self.AbsoluteOrientationSensor){why='sem sensor';return}try{sn=new AbsoluteOrientationSensor({frequency:20});sn.onreading=()=>{const[x,y,z,w]=sn.quaternion;tilt=1-2*(x*x+y*y)<.8;head(Math.atan2(2*(x*y-w*z),1-2*(x*x+z*z))/R)};sn.onerror=e=>{why=e.error&&e.error.name||'erro'};sn.start()}catch(e){why=e.name||'erro'}}
+const EV=['deviceorientationabsolute','deviceorientation'],wait=ms=>new Promise(r=>setTimeout(r,ms));
+function stop(){run++;live=false;EV.forEach(e=>removeEventListener(e,ori));if(sn){try{sn.stop()}catch(e){}sn=null}}
+const say=x=>{if(x!==said&&$('ws')){said=x;$('ws').textContent=x}};
+function meter(z,a,n){if(!$('pb'))return;buf.push([n,Math.sin(a),Math.cos(a)]);while(n-buf[0][0]>1200)buf.shift();const m=Math.hypot(buf.reduce((s,b)=>s+b[1],0),buf.reduce((s,b)=>s+b[2],0))/buf.length,ok=!tilt&&m>.998&&buf.length>4;if(!ok)since=0;else if(!since)since=n;const p=since?Math.min(1,(n-since)/2500):0;$('pb').firstChild.style.width=p*100+'%';say(tilt?'Deite mais o celular, como uma bandeja':ok?'Isso! Continue parado…':'Aponte para fora e fique parado');if(p>=1){az=z;src='celular';try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}go(3)}}
+async function start(){stop();const me=++run,off=()=>got||me!==run;live=true;got=rel=nul=0;why='';buf=[];since=0;said='';let den=false;EV.forEach(e=>addEventListener(e,ori));
 try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)den=await DeviceOrientationEvent.requestPermission()==='denied'}catch(e){}
-await wait(1500);if(off())return;
-if(prm)try{await prm.request(['motion'])}catch(e){}
-sensor();await wait(4500);if(off())return;
-const ua=navigator.userAgent,app=self!==top||/; wv\)|FBAN|Instagram/.test(ua);
-stop((app?'A medição não funciona dentro deste app. Copie o endereço zyondoggit.github.io/bate-sol e abra direto no Chrome.':den?'O acesso ao movimento foi negado. Libere nas configurações do navegador e tente de novo.':rel?'O celular informou o movimento, mas não o norte. Afaste de metal e capa com ímã, faça um 8 no ar com ele e tente de novo.':'O navegador não enviou leituras. No Chrome, toque no cadeado ao lado do endereço, abra as permissões e libere os sensores de movimento.')+' (Código: '+[rel?'R':'',nul?'N':'',den?'D':'',app?'A':'',why].filter(Boolean).join(' ')+')')};
-$('cid').add(new Option('Minha localização',-2));C.forEach((c,i)=>$('cid').add(new Option(c[0],i)));$('cid').add(new Option('Outra coordenada',-1));
-const lm=t=>$('lm').textContent=t;
-const okGeo=()=>{try{const q=document.permissionsPolicy||document.featurePolicy;return 'geolocation' in navigator&&isSecureContext&&(!q||q.allowsFeature('geolocation'))}catch(e){return 'geolocation' in navigator}};
-let ask=0;
-function locate(){const id=++ask,back=t=>{if(id!==ask)return;$('cid').value=S.c;lm(t)};
-if(!okGeo())return back('Esta página não tem acesso ao GPS. Escolha a cidade.');
-lm('Procurando sua localização…');
-navigator.geolocation.getCurrentPosition(g=>{if(id!==ask)return;const a=g.coords.latitude,o=g.coords.longitude;
-if(a<-35||a>7||o<-75||o>-30)return back('Por enquanto o app só funciona no Brasil. Escolha a cidade.');
-S.c=-2;S.la=a;S.lo=o;$('cid').value=-2;$('cc').hidden=true;S.pin=false;save();draw();if(mp)pick();lm('Localização detectada: '+a.toFixed(4)+', '+o.toFixed(4)+' (margem de '+Math.round(g.coords.accuracy).toLocaleString('pt-BR')+' m)')},
-e=>{if(mp)mm(e.code===1?'Localização não permitida. Toque no telhado do seu prédio.':'Não achei você. Toque no telhado do seu prédio.');back(e.code===1?'Localização não permitida. Escolha a cidade ou libere o acesso.':'Não achei sua localização. Tente de novo ou escolha a cidade.')},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
-$('cid').onchange=()=>{const v=+$('cid').value;$('cc').hidden=v!==-1;if(v===-2)return locate();ask++;lm('');if(v>=0){S.c=v;S.man=true;S.pin=false;save();draw()}};
-$('cb').onclick=()=>{const m=$('co').value.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)\s*$/);if(!m||+m[1]<-35||+m[1]>7||+m[2]<-75||+m[2]>-30){$('msg').textContent='Digite uma coordenada do Brasil, como -10.9885, -37.0574';return}$('msg').textContent='';S.man=true;S.pin=false;S.c=-1;S.la=+m[1];S.lo=+m[2];save();draw()};
-$('cid').value=S.c;if(S.c===-1){$('cc').hidden=false;$('co').value=S.la+', '+S.lo}
-$('gr').value=S.az;$('gr').oninput=()=>{if(live)stop();set(+$('gr').value)};
-const pt=e=>{const b=$('dial').getBoundingClientRect();if(live)stop();set(Math.atan2(e.clientX-b.left-b.width/2,-(e.clientY-b.top-b.height/2))/R)};
-$('dial').onpointerdown=e=>{e.preventDefault();$('dial').setPointerCapture(e.pointerId);pt(e)};$('dial').onpointermove=e=>{if(e.buttons)pt(e)};
-$('ob').innerHTML=OB.map((o,i)=>`<label><input type="radio" name="ob" value="${i}"${i===S.ob?' checked':''}>${o[0]}</label>`).join('');$('ob').onchange=e=>{S.ob=+e.target.value;save();draw()};
-$('va').checked=S.va;$('va').onchange=()=>{S.va=$('va').checked;save();draw()};
-$('fo').onsubmit=e=>{e.preventDefault();const n=$('no').value.trim()||'Imóvel '+(S.sv.length+1);S.sv.push({n,v:$('ve').textContent,s:$('vs').textContent});$('no').value='';save();list()};
-const mm=x=>$('mm').textContent=x;let gk='',gl=null;try{gk=localStorage.getItem('batesol-chave')||''}catch(e){}
-function api(){return gl=gl||new Promise((ok,no)=>{const s=document.createElement('script');self.gmOk=ok;s.onerror=()=>{gl=null;s.remove();no()};s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(gk)+'&v=weekly&loading=async&language=pt-BR&region=BR&callback=gmOk';document.head.append(s)})}
-self.gm_authFailure=()=>{offMap();gk='';try{localStorage.removeItem('batesol-chave')}catch(e){}$('mk').hidden=false;mm('O Google recusou a chave. Confira a chave, o endereço autorizado e o faturamento, recarregue a página e tente de novo.')};
-function offMap(){mp=null;pk=false;$('pp').hidden=$('pt2').hidden=true;for(const i of ['pl','hr','hv','st','dt'])$(i).style.visibility='';$('mw').className='';$('bc').hidden=true;$('mb').textContent='Ver no mapa';mm('');scene()}
-async function onMap(){mm('Abrindo o mapa…');try{await api()}catch(e){return mm('O mapa não abre aqui. Use o app em zyondoggit.github.io/bate-sol')}
-$('mk').hidden=true;$('mw').className='on';const p=place(),G2=self.google.maps;
-if(!onMap.m){onMap.m=new G2.Map($('gm'),{center:{lat:p.la,lng:p.lo},zoom:19,mapTypeId:'hybrid',tilt:0,clickableIcons:false,disableDefaultUI:true,zoomControl:true,gestureHandling:'greedy',keyboardShortcuts:false});
-onMap.m.addListener('zoom_changed',()=>{if(mp)scene()});onMap.m.addListener('click',e=>{if(pk)onMap.m.panTo(e.latLng)})}
-else onMap.m.setCenter({lat:p.la,lng:p.lo});
-mp=onMap.m;$('mb').textContent='Fechar mapa';S.pin?lock():pick()}
-function ui(){$('pp').hidden=!pk;$('bc').hidden=pk;$('pt2').hidden=pk;for(const i of ['pl','hr','hv','st','dt'])$(i).style.visibility=pk?'hidden':''}
-function pick(){halt();pk=true;const p=place();mp.setOptions({gestureHandling:'greedy',mapTypeId:'hybrid'});mp.setCenter({lat:p.la,lng:p.lo});mp.setZoom(S.c>=0?15:19);ui();mm(S.c>=0?'Aproxime o mapa e toque no telhado do seu prédio.':'O alvo está no seu prédio? Se não, toque no telhado certo ou arraste o mapa.');scene()}
-function lock(){pk=false;const p=place();mp.setOptions({gestureHandling:'none',mapTypeId:'satellite'});mp.setCenter({lat:p.la,lng:p.lo});mp.setZoom(20);ui();mm('Prédio travado no centro. Gire a seta amarela para o lado da janela.');fit()}
-$('po').onclick=()=>{const c=mp.getCenter(),a=c.lat(),o=c.lng();if(mp.getZoom()<17)return mm('Aproxime mais o mapa, com o botão +, e coloque o alvo no telhado.');if(a<-35||a>7||o<-75||o>-30)return mm('Por enquanto o app só funciona no Brasil.');ask++;S.man=S.pin=true;S.c=-1;S.la=a;S.lo=o;$('cid').value=-1;$('co').value=a.toFixed(6)+', '+o.toFixed(6);lm('Prédio escolhido no mapa');lock();save();draw()};
-$('pt2').onclick=pick;$('pg').onclick=()=>{mm('Procurando você…');locate()};
-$('mb').onclick=()=>{if(mp)return offMap();if(gk)return onMap();$('mk').hidden=!$('mk').hidden;if(!$('mk').hidden)$('ky').focus()};
-$('mk').onsubmit=e=>{e.preventDefault();const k=$('ky').value.trim();if(!/^[\w-]{30,60}$/.test(k))return mm('Essa chave parece incompleta. Copie de novo no Google Cloud.');gk=k;$('ky').value='';try{localStorage.setItem('batesol-chave',k)}catch(e){}onMap()};
-const LM={wl:[4,90],dl:[4,90],fl:[1,60]};
-function fit(){if(!mp)return;for(let i=0;i<6;i++){const m=156543.034*Math.cos(place().la*R)/2**mp.getZoom()*$('mw').clientWidth/330;if(Math.max(S.wl,S.dl)/2/m<=92||mp.getZoom()<=15)break;mp.setZoom(mp.getZoom()-1)}scene()}
-const step=b=>{const k=b.dataset.s;S[k]=Math.max(LM[k][0],Math.min(LM[k][1],S[k]+ +b.dataset.v));save();fit()};
-document.querySelectorAll('[data-s]').forEach(b=>{let h=0,i=0;const off=()=>{clearTimeout(h);clearInterval(i)};b.onclick=()=>step(b);b.onpointerdown=()=>{off();h=setTimeout(()=>{i=setInterval(()=>step(b),90)},450)};b.onpointerup=b.onpointerleave=b.onpointercancel=off;b.oncontextmenu=e=>e.preventDefault()});
-$('rs').onclick=()=>{S.wl=20;S.dl=15;S.fl=4;save();if(mp)mp.setZoom(20);fit()};
-$('gm1').onclick=()=>{if(live)stop();set(S.az-1)};$('gp1').onclick=()=>{if(live)stop();set(S.az+1)};
-const sy=()=>{if(mp&&+$('cid').value!==-2)pick()};
-$('cid').addEventListener('change',sy);$('cb').addEventListener('click',sy);
-draw();list();if(!S.man||S.c===-2)locate();
+await wait(1500);if(off())return;sensor();await wait(4500);if(off())return;const app=/; wv\)|FBAN|Instagram/.test(navigator.userAgent);stop();
+$('ms').innerHTML=`<h1>Não consegui medir</h1><p style="max-width:330px">${app?'A medição não funciona dentro deste app. Abra o endereço no Chrome.':den||!rel?'O navegador não liberou os sensores. Toque no ícone ao lado do endereço e permita os sensores de movimento.':'O celular não achou o norte. Afaste-se de metal, faça um 8 no ar com ele e tente de novo.'}</p><p class="m">Código: ${esc([rel?'R':'',nul?'N':'',den?'D':'',app?'A':'',why].filter(Boolean).join(' '))}</p><button id="rt" class="s">Tentar de novo</button>`;$('rt').onclick=meas}
+boot();
 }</script></body></html>
