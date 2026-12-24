@@ -12,7 +12,7 @@ Fale em português simples e direto, com link para testar no celular (`?v=N` evi
 - `PENDENCIAS.md`: ideias guardadas.
 
 ## Telas (`go(n)`)
-1. Achar o imóvel no mapa e tocar na parede da janela
+1. Achar o imóvel no mapa e tocar na parede da janela. O pino fica no meio da tela; arrastar o mapa acerta a posição
 2. Medir com o celular (bússola) ou marcar no mapa
 3. Conferir a seta e escolher o andar. Arrastar gira; toque curto muda o ponto
 4. Resultado: resposta escrita, animação e estações. Única tela com anúncio
