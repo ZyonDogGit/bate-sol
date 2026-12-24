@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Teste de alturas</title><pre id="o">rodando…</pre>
+<script type="module">
+const o=document.getElementById('o'),log=x=>o.textContent+='\n'+x;
+try{
+const{PMTiles}=await import('https://esm.sh/pmtiles@4.3.0'),{VectorTile}=await import('https://esm.sh/@mapbox/vector-tile@2.0.3'),{default:Pbf}=await import('https://esm.sh/pbf@4.0.1');
+const p=new PMTiles('https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles');
+let t0=performance.now();const h=await p.getHeader();log('zoom '+h.minZoom+'-'+h.maxZoom+' cabeçalho '+Math.round(performance.now()-t0)+'ms');
+const R=Math.PI/180;
+for(const[n,la,lo]of[['MarGrande',-10.9885,-37.05739],['GoldenPrime',-10.994438,-37.057063],['Aracaju Jardins',-10.9462,-37.0600],['Aracaju Centro',-10.9111,-37.0500],['Manaus Curio',-3.0050,-59.9850],['Sao Paulo Moema',-23.6010,-46.6640]]){
+ const z=h.maxZoom,N=2**z,X=(lo+180)/360*N,Y=(1-Math.asinh(Math.tan(la*R))/Math.PI)/2*N,x=Math.floor(X),y=Math.floor(Y);t0=performance.now();
+ const r=await p.getZxy(z,x,y);if(!r){log(n+' sem dados');continue}
+ const vt=new VectorTile(new Pbf(new Uint8Array(r.data))),L=vt.layers.building;let c=0,hh=0,fl=0,src={},near=[],hs=[];const mpp=40075016.7*Math.cos(la*R)/N;
+ for(let i=0;i<L.length;i++){const f=L.feature(i),q=f.properties;c++;if(q.height!=null){hh++;hs.push(+q.height)}if(q.num_floors!=null)fl++;const s=String(q['@sources']||q.sources||'').match(/"dataset":\s*"([^"]+)"/g)||['?'];s.slice(0,1).forEach(k=>src[k]=(src[k]||0)+1);
+  const g=f.loadGeometry()[0];let cx=0,cy=0;for(const a of g){cx+=a.x;cy+=a.y}cx/=g.length;cy/=g.length;const dx=(cx/L.extent-(X-x))*mpp,dy=(cy/L.extent-(Y-y))*mpp,d=Math.hypot(dx,dy);if(d<90)near.push([Math.round(d),Math.round((Math.atan2(dx,-dy)/R+360)%360),q.height??'-',q.num_floors??'-',q['@name']||''])}
+ hs.sort((a,b)=>a-b);log('\n'+n+': '+c+' prédios, altura '+hh+' ('+Math.round(hh/c*100)+'%), andares '+fl+', '+Math.round(r.data.byteLength/1024)+'KB '+Math.round(performance.now()-t0)+'ms | mediana '+hs[hs.length>>1]+' p90 '+hs[Math.floor(hs.length*.9)]+' max '+hs.at(-1));log(JSON.stringify(src));near.sort((a,b)=>a[0]-b[0]);log('perto [m,azimute,altura,andares,nome]: '+near.slice(0,14).map(a=>'['+a.join(' ')+']').join(' '));
+ if(n==='MarGrande')log('campos: '+JSON.stringify(L.feature(0).properties).slice(0,500))}
+}catch(e){log('ERRO '+e.stack)}
+log('FIM');
+</script>
