@@ -10,7 +10,8 @@ ESPERA={'fluxo':['T4'],'busca':['exato'],'janela':['tela2','REF ponto na parede 
 'chave':['sem chave: pede','comum: abre direto','limite: avisa sem pedir chave','imóveis: abre direto'],
 'imoveis':['10 para alugar e 10 à venda aqui']}
 falhou=0;pasta=tempfile.mkdtemp(prefix='batesol-')
-for f in ['index.html','imoveis.html','predios.js','chave.js']+glob.glob('testes/*.py',root_dir=raiz):shutil.copy(os.path.join(raiz,f),pasta)
+for f in ['index.html','imoveis.html','predios.js']+glob.glob('testes/*.py',root_dir=raiz):shutil.copy(os.path.join(raiz,f),pasta)
+open(os.path.join(pasta,'chave.js'),'w').write("window.CHAVE_COMUM='';")  # nunca usa a chave de verdade
 for nome in sys.argv[1:] or ESPERA:
  r=subprocess.run([sys.executable,nome+'.py'],cwd=pasta,capture_output=True,text=True,timeout=240);s=r.stdout
  e=[x for x in ESPERA[nome] if x not in s]+[l for l in s.splitlines() if l.startswith('ERR')]+(r.stderr.splitlines()[-1:] if r.returncode else [])

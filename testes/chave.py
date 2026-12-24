@@ -9,7 +9,7 @@ with S() as p:
  b=p.chromium.launch();U='http://127.0.0.1:8133/'
  def pag(k,js=FAKE,u='index.html'):
   g=b.new_context(viewport={'width':360,'height':640}).new_page();g.on('pageerror',lambda e:print('ERR',e));g.R=[]
-  g.route('**/chave.js',lambda r:r.fulfill(body="window.CHAVE_COMUM='%s'"%k,content_type='text/javascript'))
+  g.route('**/chave.js*',lambda r:r.fulfill(body="window.CHAVE_COMUM='%s'"%k,content_type='text/javascript'))
   g.route('**/maps.googleapis.com/**',lambda r:(g.R.append(r.request.url),r.fulfill(body=js,content_type='text/javascript')))
   g.goto(U+u);g.wait_for_timeout(500);return g
  g=pag('');print('sem chave: pede' if g.is_visible('#ky') and not g.R else 'sem chave: PROBLEMA')
