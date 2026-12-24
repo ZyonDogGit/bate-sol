@@ -23,7 +23,7 @@ Fale em português simples e direto, com link para testar no celular (`?v=N` evi
 - Sol: fórmula da NOAA. Bússola: corrige a declinação magnética pela grade `G` (WMM-2025).
 - Coordenadas em metros a partir da janela: x para leste, y para o sul.
 - `shade()` acha o prédio da janela (o que está atrás dela), encosta o ponto na parede se estiver a até 6 m e monta o horizonte `hz`. `dia()` soma o sol do dia; `linha()` classifica cada minuto (0 sem sol, 1 sol, 2 vizinho).
-- 1 andar = 3 m. Vizinho sem altura conta 1 andar, e o app avisa.
+- 1 andar = 3 m. No cadastro o térreo conta como andar; na tela da seta, não. O app avisa ao passar do último andar conhecido. Vizinho sem altura conta 1 andar, e o app avisa.
 
 ## Regras
 - **Nunca** colocar a chave do Google Maps no código: o repositório é público. Ela fica só no aparelho (`localStorage`, `batesol-chave`).
@@ -34,5 +34,5 @@ Fale em português simples e direto, com link para testar no celular (`?v=N` evi
 - Vizinhos: automático primeiro, correção manual só quando o app errar.
 
 ## Ainda não conferido
-- Horários comparados com o sol de verdade.
+- Horários comparados com o sol de verdade (em andamento no Mar Grande, 24/12/2026: às 9h20 o sol batia como previsto, mas a aba do telhado ao lado tapava metade da janela, e o app não conta isso).
 - Uso em iPhone.
