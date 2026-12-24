@@ -27,10 +27,14 @@ with S() as p:
   d=g.locator('#ov').bounding_box();u=2**19*256/(40075016.7*math.cos(math.radians(10.9885)));g.touchscreen.tap(d['x']+d['width']/2+x*u,d['y']+d['height']/2+y*u);g.wait_for_timeout(80)
  N=lambda g:g.inner_text('#nt');Q=lambda g:g.evaluate("[...document.querySelectorAll('#ov text')].filter(t=>t.textContent=='?').length")
  g=abre(FRENTE+','+ATRAS+','+FILA2);print('antes:',N(g));g.screenshot(path='n1.png')
- g.click('#cz');g.wait_for_timeout(80);print('só um com ?:',Q(g),g.inner_text('#sh p'));g.screenshot(path='n2.png')
- toca(g,20,0);print(g.inner_text('.sp').replace('\n',' '));g.screenshot(path='n3.png');g.click('#bk');g.wait_for_timeout(100);print('abriu e voltou:',N(g));g.screenshot(path='n4.png')
+ g.click('#cz');g.wait_for_timeout(80);print('abriu sozinho:',g.inner_text('.sp span'),'andar,',g.inner_text('#a'));g.screenshot(path='n2.png');g.click('#bk');g.wait_for_timeout(100);print('abriu e voltou:',N(g));g.screenshot(path='n4.png')
  print('ficou salvo:',N(abre(FRENTE,0,g)))
  print('atrás da janela:',N(abre(ATRAS)))
  print('fila de trás:',N(abre(FRENTE.replace(',0]',',1]')+','+FILA2)))
  print('andar alto:',N(abre(FRENTE,3)))
- g=abre("['a',15,-15,25,-1,0],['b',15,1,25,15,0]");print('dois na frente:',N(g));g.click('#cz');toca(g,20,-8);toca(g,20,8);g.go_back();g.wait_for_timeout(100);print('trocou e voltou:',N(g))
+ g=abre("['a',15,-15,25,-1,0],['b',15,1,25,15,0]");print('dois na frente:',N(g));g.click('#cz');g.wait_for_timeout(60);print('primeiro:',g.inner_text('#a'));g.screenshot(path='n3.png');g.click('#a');g.wait_for_timeout(60);print('segundo:',g.inner_text('#a'));g.click('#a');g.wait_for_timeout(100);print('passou por todos:',N(g))
+ M="Object.keys(JSON.parse(localStorage.getItem('batesol-andares')||'{}')).filter(k=>k.startsWith('m:')).length"
+ # dois pequenos: abre um sozinho; o dedo cai 2 m ao lado do outro
+ g=abre("['p1',15,-9,20,-4,0],['p2',18,6,23,11,0],['casa',18,11.5,30,20,0]");g.click('#cz');toca(g,20.5,13);g.click('#bk');g.wait_for_timeout(100);print('dedo ao lado do ?:',N(g).split('.')[0]+', novos',g.evaluate(M))
+ g=abre(ATRAS);g.click('#cz');toca(g,20,30);g.click('#bk');g.wait_for_timeout(100);print('toque sem querer: novos',g.evaluate(M))
+ g.click('#cz');toca(g,20,30);[g.locator('.sp button').nth(1).click() for _ in range(2)];print('prédio que falta:',g.inner_text('.sp span'),end=' andares, ');g.click('#a');g.wait_for_timeout(100);print('novos',g.evaluate(M))
