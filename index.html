@@ -118,21 +118,28 @@ $('pl').onclick=()=>tk?halt():play();$('hr').oninput=()=>{halt();scene()};nowT()
 function list(){$('sv').replaceChildren(...S.sv.map((x,i)=>{const l=document.createElement('li'),d=document.createElement('div'),b=document.createElement('button'),t=document.createElement('b'),s=document.createElement('div');t.textContent=x.n;s.textContent=x.v+'. '+x.s;s.className='m';d.append(t,s);b.textContent='Excluir';b.className='s';b.setAttribute('aria-label','Excluir '+x.n);b.onclick=()=>{S.sv.splice(i,1);save();list()};l.append(d,b);return l}))}
 const set=a=>{S.az=((Math.round(a)%360)+360)%360;save();draw()};
 function gate(){let n=3;const b=$('dk');b.disabled=true;b.textContent='Aguarde '+n;$('dl').showModal();const t=setInterval(()=>{if(--n>0)b.textContent='Aguarde '+n;else{clearInterval(t);b.disabled=false;b.textContent='Ver o relatório'}},1000);$('dl').onclose=()=>{clearInterval(t);if(!b.disabled){ad=true;draw()}};b.onclick=()=>$('dl').close()}
-let vx=0,vy=0,got=0,prm=null;
-function ori(e){let h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if((e.type==='deviceorientationabsolute'||e.absolute)&&e.alpha!=null)h=360-e.alpha;if(h==null||!live)return;
-const a=(h+decl())*R;if(!got){vx=Math.sin(a);vy=Math.cos(a)}got=1;vx=vx*.85+Math.sin(a)*.15;vy=vy*.85+Math.cos(a)*.15;const z=((Math.round(Math.atan2(vx,vy)/R))+360)%360;
-$('msg').textContent=Math.abs(e.beta||0)>35||Math.abs(e.gamma||0)>35?'Deite mais o celular.':'Bússola ligada. Toque em Fixar quando estabilizar.';if(z!==S.az)set(z)}
+let vx=0,vy=0,got=0,prm=null,rel=0,nul=0,tilt=0,last=0,sn=null,why='';
+function head(h){if(!live)return;const a=(h+decl())*R;if(!got){vx=Math.sin(a);vy=Math.cos(a)}got=1;vx=vx*.85+Math.sin(a)*.15;vy=vy*.85+Math.cos(a)*.15;
+const n=performance.now();if(n-last<70)return;last=n;$('msg').textContent=tilt?'Deite mais o celular.':'Bússola ligada. Toque em Fixar quando estabilizar.';
+const z=((Math.round(Math.atan2(vx,vy)/R))+360)%360;if(z!==S.az)set(z)}
+function ori(e){if(typeof e.webkitCompassHeading==='number'&&e.webkitCompassHeading>=0){tilt=Math.abs(e.beta||0)>35||Math.abs(e.gamma||0)>35;return head(e.webkitCompassHeading)}
+if(e.alpha==null){nul=1;return}if(e.type!=='deviceorientationabsolute'&&!e.absolute){rel=1;return}
+tilt=Math.abs(e.beta||0)>35||Math.abs(e.gamma||0)>35;head(360-e.alpha)}
+function sensor(){if(!self.AbsoluteOrientationSensor){why='sem sensor de norte no navegador';return}
+try{sn=new AbsoluteOrientationSensor({frequency:20});sn.onreading=()=>{const[x,y,z,w]=sn.quaternion;tilt=1-2*(x*x+y*y)<.8;head(Math.atan2(2*(x*y-w*z),1-2*(x*x+z*z))/R)};sn.onerror=e=>{why=e.error&&e.error.name||'erro do sensor'};sn.start()}catch(e){why=e.name||'erro do sensor'}}
 const EV=['deviceorientationabsolute','deviceorientation'];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function stop(t){live=false;EV.forEach(e=>removeEventListener(e,ori));$('bu').textContent='Usar a bússola';$('msg').textContent=t||''}
+function stop(t){live=false;EV.forEach(e=>removeEventListener(e,ori));if(sn){try{sn.stop()}catch(e){}sn=null}$('bu').textContent='Usar a bússola';$('msg').textContent=t||''}
 try{self.claude?.use?.('permissions').then(x=>prm=x).catch(()=>{})}catch(e){}
-$('bu').onclick=async()=>{if(live)return stop(got?'Direção fixada, já corrigida para o norte verdadeiro.':'');live=true;got=0;$('bu').textContent='Fixar';$('msg').textContent='Procurando a bússola…';
-const no='A bússola não está disponível aqui. Abra a página no navegador do celular ou gire o disco.';
-EV.forEach(e=>addEventListener(e,ori));
-try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
-await wait(1500);if(got||!live)return;
+let run=0;
+$('bu').onclick=async()=>{if(live)return stop(got?'Direção fixada, já corrigida para o norte verdadeiro.':'');const me=++run,off=()=>got||!live||me!==run;live=true;got=rel=nul=0;why='';$('bu').textContent='Fixar';$('msg').textContent='Procurando a bússola… gire o celular devagar.';
+EV.forEach(e=>addEventListener(e,ori));let den=false;
+try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)den=await DeviceOrientationEvent.requestPermission()==='denied'}catch(e){}
+await wait(1500);if(off())return;
 if(prm)try{await prm.request(['motion'])}catch(e){}
-await wait(1500);if(!got&&live)stop(no)};
+sensor();await wait(4500);if(off())return;
+const ua=navigator.userAgent,app=self!==top||/; wv\)|FBAN|Instagram/.test(ua);
+stop((app?'A bússola não funciona dentro deste app. Copie o endereço zyondoggit.github.io/bate-sol e abra direto no Chrome.':den?'O acesso ao movimento foi negado. Libere nas configurações do navegador e tente de novo.':rel?'O celular informou o movimento, mas não o norte. Afaste de metal e capa com ímã, faça um 8 no ar com ele e tente de novo.':'O navegador não enviou leituras. No Chrome, toque no cadeado ao lado do endereço, abra as permissões e libere os sensores de movimento.')+' Enquanto isso, gire o disco. (Código: '+[rel?'R':'',nul?'N':'',den?'D':'',app?'A':'',why].filter(Boolean).join(' ')+')')};
 $('cid').add(new Option('Minha localização',-2));C.forEach((c,i)=>$('cid').add(new Option(c[0],i)));$('cid').add(new Option('Outra coordenada',-1));
 const lm=t=>$('lm').textContent=t;
 const okGeo=()=>{try{const q=document.permissionsPolicy||document.featurePolicy;return 'geolocation' in navigator&&isSecureContext&&(!q||q.allowsFeature('geolocation'))}catch(e){return 'geolocation' in navigator}};
