@@ -1,0 +1,14 @@
+{
+  "name": "bate-sol",
+  "private": true,
+  "scripts": {
+    "predios": "esbuild fonte/predios.js --bundle --minify --format=esm --outfile=predios.js",
+    "teste": "python3 testes/rodar.py"
+  },
+  "devDependencies": {
+    "@mapbox/vector-tile": "2.0.3",
+    "esbuild": "0.28.2",
+    "pbf": "4.0.1",
+    "pmtiles": "4.3.0"
+  }
+}
