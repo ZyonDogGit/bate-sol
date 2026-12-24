@@ -26,7 +26,7 @@ Fale em português simples e direto, com link para testar no celular (`?v=N` evi
 - 1 andar = 3 m. No cadastro o térreo conta como andar; na tela da seta, não. O app avisa ao passar do último andar conhecido. Vizinho sem altura conta 1 andar, e o app avisa.
 
 ## Regras
-- **Nunca** colocar a chave do Google Maps no código: o repositório é público. Ela fica só no aparelho (`localStorage`, `batesol-chave`).
+- `chave.js` guarda a chave comum do Google Maps e é público. Só pode ter chave restrita ao site `https://zyondoggit.github.io`, às 3 APIs usadas (Maps JavaScript, Geocoding, Places New) e com limite diário. Quem cola a chave é o dono. Vazio, o app pede a chave de cada aparelho (`localStorage`, `batesol-chave`).
 - Não traçar contornos de prédios sobre a foto do Google, nem com IA: os termos proíbem (3.2.3 c).
 - Contorno do Google (SearchDestinations) já foi testado e descartado pelo dono: erra muito.
 - GlobalBuildingAtlas não serve: licença sem uso comercial.
@@ -36,3 +36,4 @@ Fale em português simples e direto, com link para testar no celular (`?v=N` evi
 ## Ainda não conferido
 - Horários comparados com o sol de verdade (em andamento no Mar Grande, 24/12/2026: às 9h20 o sol batia como previsto, mas a aba do telhado ao lado tapava metade da janela, e o app não conta isso).
 - Uso em iPhone.
+- Marquise, telhado e varanda ficam de fora por decisão do dono: o app dá uma noção geral. Os horários seguem exatos na tela até haver testes suficientes.
