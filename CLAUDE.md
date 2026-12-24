@@ -23,7 +23,7 @@ Fale em português simples e direto, com link para testar no celular (`?v=N` evi
 - Sol: fórmula da NOAA. Bússola: corrige a declinação magnética pela grade `G` (WMM-2025).
 - Coordenadas em metros a partir da janela: x para leste, y para o sul.
 - `shade()` acha o prédio da janela (o que está atrás dela), encosta o ponto na parede se estiver a até 6 m e monta o horizonte `hz`. `dia()` soma o sol do dia; `linha()` classifica cada minuto (0 sem sol, 1 sol, 2 vizinho).
-- 1 andar = 3 m. No cadastro o térreo conta como andar; na tela da seta, não. O app avisa ao passar do último andar conhecido. Vizinho sem altura conta 1 andar, e o app avisa.
+- 1 andar = 3 m. No cadastro o térreo conta como andar; na tela da seta, não. O app avisa ao passar do último andar conhecido. Vizinho sem altura conta 1 andar. O app só avisa dos que importam (`doubts()`): os que fazem sombra ou podem fazer, por serem o primeiro prédio na direção do sol. Abrir um vizinho e voltar aceita o número da tela.
 
 ## Regras
 - `chave.js` guarda a chave comum do Google Maps e é público. Só pode ter chave restrita ao site `https://zyondoggit.github.io`, às 3 APIs usadas (Maps JavaScript, Geocoding, Places New) e com limite diário. Quem cola a chave é o dono. Vazio, o app pede a chave de cada aparelho (`localStorage`, `batesol-chave`).

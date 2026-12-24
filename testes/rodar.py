@@ -6,6 +6,7 @@ raiz=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # trechos que precisam aparecer na saída de cada teste (datas fixas; "Hoje" muda todo dia)
 ESPERA={'fluxo':['T4'],'busca':['exato'],'janela':['tela2','REF ponto na parede Pega sol da tarde','sem dados:'],
 'resumo':['Sem sol direto de março a setembro','em parte do ano'],'sombra':['No inverno, das 11:43 às 13:22','O vizinho começa a fazer sombra'],
+'vizinho':['antes: Há um vizinho que pode','só um com ?: 1','abriu e voltou: Conta a sombra','ficou salvo: Conta a sombra','atrás da janela: Conta a sombra','fila de trás: Conta a sombra','andar alto: Há um vizinho que pode','dois na frente: Há vizinhos','trocou e voltou: Conta a sombra'],
 'andar':['No cadastro, este prédio vai até','largura 0'],
 'chave':['sem chave: pede','comum: abre direto','limite: avisa sem pedir chave','imóveis: abre direto'],
 'imoveis':['10 para alugar e 10 à venda aqui']}
